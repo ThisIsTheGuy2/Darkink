@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Darkink · Digital Printing Cape Town</title>
+  <!-- No external dependencies, pure HTML/CSS, safe for GitHub and all browsers -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0b0b;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Open Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 0 0 2rem 0;
+      color: #f1f1f1;
+    }
+
+    .business-card {
+      max-width: 480px;
+      width: 100%;
+      background: #121212;
+      border-radius: 2.5rem 2.5rem 2rem 2rem;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 0.9rem 1rem 1.2rem 1rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .header-image {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(145deg, #1e1e1e 0%, #0f0f0f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #2c2c2c;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .darkink-logo {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(180deg, #f5f5f5 20%, #b0b0b0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 12px rgba(255,255,255,0.2);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .sub-mark {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #aaa;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.05);
+      padding: 0.25rem 1.8rem;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+    }
+
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #1f1f1f;
+      margin: 0.8rem 1.3rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #e0e0e0;
+      border: 1px solid #333;
+    }
+
+    .stars {
+      color: #f5b342;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-right: 0.2rem;
+    }
+
+    .google-reviews {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .reviews-count {
+      background: #2a2a2a;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.4rem;
+      padding: 0 1.2rem 0.5rem 1.2rem;
+      margin-top: 0.3rem;
+    }
+
+    .action-btn {
+      background: #242424;
+      border: none;
+      color: #ddd;
+      padding: 0.6rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      border: 1px solid #383838;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: #2e2e2e;
+      color: white;
+      border-color: #5a5a5a;
+    }
+
+    .icon {
+      font-size: 1rem;
+      filter: drop-shadow(0 0 2px black);
+    }
+
+    .divider {
+      border-top: 1px solid #262626;
+      margin: 0.7rem 1.3rem;
+    }
+
+    .info-block {
+      padding: 0.2rem 1.5rem 1rem 1.5rem;
+    }
+
+    .address-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      color: #c0c0c0;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .time-estimate {
+      background: #1c1c1c;
+      padding: 0.2rem 0.8rem;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #b0d9b0;
+      margin-left: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.8rem 0 1rem 0;
+    }
+
+    .phone-number {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #eaeaea;
+    }
+
+    .hours-box {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 0.8rem 1.2rem;
+      margin: 1rem 0 0.8rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border: 1px solid #2c2c2c;
+    }
+
+    .closed-highlight {
+      color: #e06767;
+      font-weight: 700;
+      margin-right: 0.3rem;
+    }
+
+    .opens-text {
+      color: #b0b0b0;
+    }
+
+    .edit-owner-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #8ab4f8;
+      margin-top: 0.2rem;
+      padding: 0 0.2rem;
+    }
+
+    .edit-owner-links span {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .missing-website {
+      background: #202020;
+      border-radius: 20px;
+      padding: 0.5rem 1.2rem;
+      margin: 1rem 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #aaa;
+      font-size: 0.9rem;
+      border: 1px dashed #404040;
+    }
+
+    .products-section {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #e6e6e6;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      background: #1b1b1b;
+      border-radius: 20px;
+      padding: 0.7rem;
+      border: 1px solid #2a2a2a;
+      transition: 0.15s;
+    }
+
+    .product-icon {
+      width: 55px;
+      height: 55px;
+      background: #252525;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-right: 0.9rem;
+      color: #d0d0d0;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #f0f0f0;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: #c0a86a;
+      font-size: 0.9rem;
+    }
+
+    .explore-categories {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .category-chip {
+      background: #222;
+      padding: 0.45rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #ccc;
+      border: 1px solid #363636;
+    }
+
+    .send-phone {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      color: #7fa9e0;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reviews-footer {
+      background: #1a1a1a;
+      margin: 0.8rem 1.5rem 1rem 1.5rem;
+      padding: 0.7rem;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border: 1px solid #2e2e2e;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #555;
+      margin-top: 0.8rem;
+    }
+
+    /* subtle hover states for interactive elements */
+    .clickable {
+      cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .action-btn {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+      }
+      .darkink-logo {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="business-card">
+    
+    <!-- Header visual mimicking brand -->
+    <div class="header-image">
+      <div class="logo-area">
+        <div class="darkink-logo">Darkink</div>
+        <div class="sub-mark">digital printing</div>
+      </div>
+    </div>
+
+    <!-- Google reviews + count -->
+    <div class="rating-badge">
+      <span class="stars">★★★★★</span>
+      <span class="google-reviews">5.0</span>
+      <span class="reviews-count">7 Google reviews</span>
+    </div>
+
+    <!-- Action buttons: Directions, Reviews, Save, Share, Call -->
+    <div class="action-row">
+      <button class="action-btn" onclick="alert('Directions: 76 Camdeboo Crescent, Leiden Ave, Delft, Cape Town, 7200')">🧭 Directions</button>
+      <button class="action-btn" onclick="alert('Google reviews summary: 5.0 ⭐ (7 reviews)')">⭐ Reviews</button>
+      <button class="action-btn" onclick="alert('Saved to your collection (demo)')">🔖 Save</button>
+      <button class="action-btn" onclick="alert('Share this business: Darkink, Cape Town')">📤 Share</button>
+      <a href="tel:+27781321550" class="action-btn" style="text-decoration:none;">📞 Call</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Address & phone block -->
+    <div class="info-block">
+      <div class="address-row">
+        <span>📍</span>
+        <span><strong>Address:</strong> 76 Camdeboo Crescent, Leiden Ave, Delft, Cape Town, 7200 <span class="time-estimate">🚗 6 mins</span></span>
+      </div>
+      <div class="phone-row">
+        <span>📞</span>
+        <span class="phone-number">078 132 1550</span>
+      </div>
+
+      <!-- Hours -->
+      <div class="hours-box">
+        <span><span class="closed-highlight">Closed</span> · <span class="opens-text">Opens 8 am Thu</span></span>
+        <span style="color:#9aa0a6;">🕒</span>
+      </div>
+
+      <!-- Suggest edit / own this business -->
+      <div class="edit-owner-links">
+        <span onclick="alert('Suggest an edit (demo)')">✎ Suggest an edit</span>
+        <span onclick="alert('Own this business? (demo)')">🏢 Own this business?</span>
+      </div>
+
+      <!-- Add missing information / Add website -->
+      <div class="missing-website">
+        <span>🌐</span> <span>Add website</span> <span style="margin-left:auto; color:#6b6b6b;">➕</span>
+      </div>
+      <div style="font-size:0.75rem; color:#5f5f5f; margin-top:0.2rem; padding-left:0.2rem;">Add missing information</div>
+    </div>
+
+    <!-- Products section (based on list) -->
+    <div class="products-section">
+      <div class="section-title">
+        <span>🛍️</span> Products
+      </div>
+      <div class="product-grid">
+        <div class="product-item">
+          <div class="product-icon">🔑</div>
+          <div class="product-details">
+            <div class="product-name">Key rings and fridge magnets</div>
+            <div class="product-price">R 30,00</div>
+          </div>
+        </div>
+        <div class="product-item">
+          <div class="product-icon">👕</div>
+          <div class="product-details">
+            <div class="product-name">Kiddies Cartoon Character Tshirts</div>
+            <div class="product-price">R 100,00</div>
+          </div>
+        </div>
+        <div class="product-item">
+          <div class="product-icon">📸</div>
+          <div class="product-details">
+            <div class="product-name">Photo On Tshirt</div>
+            <div class="product-price">R 110,00</div>
+          </div>
+        </div>
+        <div class="product-item">
+          <div class="product-icon">🧥</div>
+          <div class="product-details">
+            <div class="product-name">Hoodie</div>
+            <div class="product-price">R 350,00 – R 500,00</div>
+          </div>
+        </div>
+        <div class="product-item">
+          <div class="product-icon">🍺</div>
+          <div class="product-details">
+            <div class="product-name">Frosted Glass Mugs</div>
+            <div class="product-price">R 90,00 – R 150,00</div>
+          </div>
+        </div>
+        <div class="product-item">
+          <div class="product-icon">👪</div>
+          <div class="product-details">
+            <div class="product-name">Family Tess</div>
+            <div class="product-price">R 100,00 – R 160,00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore categories -->
+      <div class="explore-categories">
+        <span class="category-chip">Novelties and gifts</span>
+        <span class="category-chip">tshirt</span>
+        <span class="category-chip">Tshirts</span>
+        <span class="category-chip">Branded clothing</span>
+      </div>
+
+      <div class="send-phone" onclick="alert('Send to your phone feature (demo)')">
+        📲 Send to your phone
+      </div>
+    </div>
+
+    <!-- Reviews footer repeated for emphasis (like business listing patterns) -->
+    <div class="reviews-footer">
+      <span class="stars">★★★★★</span> 5.0 <span style="color:#b0b0b0; margin-left:0.3rem;">7 Google reviews</span>
+    </div>
+
+    <div class="footer-note">
+      Darkink · Digital printing service in Cape Town
+    </div>
+  </div>
+</body>
+</html>
